@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ARA 2965 · Host · Moving</title><meta name="description" content="Pack room by room, arrive calm">
+<style>
+:root{--c:#9a3412;--soft:#fff7ed}*{box-sizing:border-box}body{margin:0;font-family:system-ui,sans-serif;background:var(--soft);color:#1c1917}
+header{background:var(--c);color:#fff;padding:1.2rem}header h1{margin:.2rem 0;font-size:1.5rem}.icon{font-size:2.2rem}
+main{max-width:960px;margin:auto;padding:1rem;display:grid;gap:1rem}section{background:#fff;border-radius:14px;padding:1rem;box-shadow:0 2px 8px #0002}
+button,select,input,textarea{font:inherit;padding:.45rem .6rem;border-radius:8px;border:1px solid #a8a29e}button{background:var(--c);color:#fff;border:0;cursor:pointer;margin:.15rem}
+button.ghost{background:#fff;color:var(--c);border:1px solid var(--c)}
+.card{border:1px solid #e7e5e4;border-radius:10px;padding:.7rem;margin:.5rem 0}label{display:block;margin:.4rem 0}
+textarea{width:100%;min-height:90px}footer{text-align:center;padding:1rem;color:#57534e}
+.layout1 section{border-left:6px solid var(--c)}.layout2 section{border-top:6px solid var(--c)}
+.layout3 main{max-width:760px}.layout3 section{border-radius:4px}.layout4 section{border:2px dashed var(--c)}
+.bar{height:14px;background:#e7e5e4;border-radius:7px;overflow:hidden}.bar div{height:100%;background:var(--c)}
+</style></head><body class="layout0">
+<header><div class="icon">📦</div><h1 id="h1"></h1><p id="tag"></p>
+<label>🌐 <select id="lang"><option value="en">English</option><option value="pt">Português</option><option value="es">Español</option></select></label></header>
+<main>
+<section><h2 id="toolH"></h2><div id="tool" data-tool="moving"></div></section>
+<section><h2 id="factsH"></h2><input id="q" type="search" style="width:100%"><div id="facts"></div></section>
+<section><h2 id="quizH"></h2><div id="quiz"></div><button id="check"></button> <strong id="score"></strong><div id="feedback"></div></section>
+<section><h2 id="notesH"></h2><textarea id="notes"></textarea><p id="saveNote"></p></section>
+</main><footer>ARA 2965 · <a href="https://allyxzs.github.io/ara2999/" id="home"></a></footer>
+<script>
+const D={"num": 2965, "role": 0, "theme": "moving", "kind": "boxes", "content": {"facts": [{"en": "Packing room by room and labeling every box with its room and contents makes unpacking far faster.", "es": "Embalar habitación por habitación y etiquetar cada caja con su habitación y contenido hace el desembalaje mucho más rápido.", "pt": "Embalar cômodo a cômodo e etiquetar cada caixa com o cômodo e o conteúdo torna a desarrumação bem mais rápida."}, {"en": "Heavy items like books belong in small boxes; large boxes are for light things like pillows and clothes.", "es": "Los artículos pesados, como libros, van en cajas pequeñas; las cajas grandes son para cosas ligeras, como almohadas y ropa.", "pt": "Itens pesados, como livros, vão em caixas pequenas; caixas grandes são para coisas leves, como travesseiros e roupas."}, {"en": "An 'essentials' box with toiletries, chargers, documents, a change of clothes and snacks saves the first night.", "es": "Una caja de 'esenciales' con artículos de aseo, cargadores, documentos, una muda de ropa y snacks salva la primera noche.", "pt": "Uma caixa de 'essenciais' com itens de higiene, carregadores, documentos, uma troca de roupa e lanches salva a primeira noite."}, {"en": "Photographing the back of electronics before unplugging them makes reconnecting cables much easier later.", "es": "Fotografiar la parte trasera de los aparatos electrónicos antes de desenchufarlos facilita mucho reconectar los cables después.", "pt": "Fotografar a parte de trás dos eletrônicos antes de desligar facilita muito reconectar os cabos depois."}, {"en": "Measure doors, elevators and stairways before moving day so big furniture does not get stuck halfway.", "es": "Mide puertas, ascensor y escaleras antes del día de la mudanza para que los muebles grandes no se atasquen en el camino.", "pt": "Meça portas, elevador e escadas antes do dia da mudança para os móveis grandes não travarem no caminho."}, {"en": "Decluttering before packing means fewer boxes to move and less to organize in the new home.", "es": "Deshacerse de lo innecesario antes de embalar significa menos cajas que mover y menos que organizar en la casa nueva.", "pt": "Desapegar antes de embalar significa menos caixas para transportar e menos coisas para organizar na casa nova."}], "items": [{"amount": 8, "detail": {"en": "Wrap dishes vertically with paper between them; keep heavy pans in small, sturdy boxes.", "es": "Envuelve los platos en vertical con papel entre ellos; pon las ollas pesadas en cajas pequeñas y resistentes.", "pt": "Embale pratos na vertical com papel entre eles; coloque panelas pesadas em caixas pequenas e resistentes."}, "name": {"en": "Kitchen", "es": "Cocina", "pt": "Cozinha"}}, {"amount": 6, "detail": {"en": "Cushions and blankets fill large light boxes; wrap electronics and keep their cables together.", "es": "Cojines y mantas llenan cajas grandes y ligeras; protege los aparatos electrónicos y mantén sus cables juntos.", "pt": "Almofadas e cobertores enchem caixas grandes e leves; proteja os eletrônicos e mantenha os cabos juntos."}, "name": {"en": "Living room", "es": "Sala de estar", "pt": "Sala de estar"}}, {"amount": 6, "detail": {"en": "Clothes can travel in suitcases or wardrobe boxes; label one box with bedding for the first night.", "es": "La ropa puede viajar en maletas o cajas ropero; etiqueta una caja con ropa de cama para la primera noche.", "pt": "Roupas podem viajar em malas ou caixas guarda-roupa; etiquete uma caixa com roupa de cama para a primeira noite."}, "name": {"en": "Bedroom", "es": "Dormitorio", "pt": "Quarto"}}, {"amount": 2, "detail": {"en": "Seal liquids in plastic bags inside the box so leaks do not ruin towels and other items.", "es": "Sella los líquidos en bolsas de plástico dentro de la caja para que las fugas no arruinen toallas y otros artículos.", "pt": "Vede líquidos em sacos plásticos dentro da caixa para vazamentos não estragarem toalhas e outros itens."}, "name": {"en": "Bathroom", "es": "Baño", "pt": "Banheiro"}}, {"amount": 5, "detail": {"en": "Books in small boxes, papers in labeled folders, and back up important files before moving day.", "es": "Libros en cajas pequeñas, papeles en carpetas etiquetadas y copia de seguridad de archivos importantes antes del día de la mudanza.", "pt": "Livros em caixas pequenas, papéis em pastas etiquetadas e backup dos arquivos importantes antes do dia da mudança."}, "name": {"en": "Home office", "es": "Oficina en casa", "pt": "Escritório / home office"}}, {"amount": 3, "detail": {"en": "Clean tools before packing and keep cleaning supplies accessible for the old and new homes.", "es": "Limpia las herramientas antes de embalar y mantén los productos de limpieza accesibles para la casa antigua y la nueva.", "pt": "Limpe as ferramentas antes de embalar e mantenha os produtos de limpeza acessíveis para a casa antiga e a nova."}, "name": {"en": "Laundry / storage", "es": "Lavandería / trastero", "pt": "Lavanderia / depósito"}}], "name": {"en": "Moving", "es": "Mudanzas", "pt": "Mudanças"}, "quiz": [{"answer": 1, "options": [{"en": "In the largest box, all together", "es": "En la caja más grande, todos juntos", "pt": "Na maior caixa, todos juntos"}, {"en": "In small boxes", "es": "En cajas pequeñas", "pt": "Em caixas pequenas"}, {"en": "Loose in the truck", "es": "Sueltos en el camión", "pt": "Soltos no caminhão"}], "q": {"en": "Where should heavy books go?", "es": "¿Dónde deben ir los libros pesados?", "pt": "Onde devem ir os livros pesados?"}}, {"answer": 0, "options": [{"en": "Toiletries, chargers, documents and snacks", "es": "Artículos de aseo, cargadores, documentos y snacks", "pt": "Itens de higiene, carregadores, documentos e lanches"}, {"en": "Winter coats only", "es": "Solo abrigos de invierno", "pt": "Só casacos de inverno"}, {"en": "Spare furniture screws", "es": "Tornillos de repuesto de muebles", "pt": "Parafusos sobressalentes de móveis"}], "q": {"en": "What belongs in the essentials box?", "es": "¿Qué va en la caja de esenciales?", "pt": "O que vai na caixa de essenciais?"}}, {"answer": 2, "options": [{"en": "To sell them later", "es": "Para venderlos después", "pt": "Para vendê-los depois"}, {"en": "It is required by law", "es": "Lo exige la ley", "pt": "É exigido por lei"}, {"en": "To reconnect the cables easily", "es": "Para reconectar los cables con facilidad", "pt": "Para reconectar os cabos com facilidade"}], "q": {"en": "Why photograph the back of electronics?", "es": "¿Por qué fotografiar la parte trasera de los aparatos electrónicos?", "pt": "Por que fotografar a parte de trás dos eletrônicos?"}}], "tagline": {"en": "Pack room by room, arrive calm", "es": "Embala habitación por habitación y llega con calma", "pt": "Embale cômodo a cômodo e chegue com calma"}, "terms": [{"def": {"en": "Sorting belongings before moving and donating, selling or discarding what you no longer use.", "es": "Clasificar las pertenencias antes de la mudanza y donar, vender o descartar lo que ya no usas.", "pt": "Separar os pertences antes da mudança e doar, vender ou descartar o que você não usa mais."}, "term": {"en": "Decluttering", "es": "Deshacerse de lo innecesario", "pt": "Desapego"}}, {"def": {"en": "The box opened first, with what you need for the first night in the new home.", "es": "La caja que se abre primero, con lo que necesitas para la primera noche en la casa nueva.", "pt": "A caixa aberta primeiro, com o que você precisa para a primeira noite na casa nova."}, "term": {"en": "Essentials box", "es": "Caja de esenciales", "pt": "Caixa de essenciais"}}, {"def": {"en": "Cushioning material that protects fragile items from bumps during transport.", "es": "Material de amortiguación que protege los artículos frágiles de golpes durante el transporte.", "pt": "Material de amortecimento que protege itens frágeis de impactos no transporte."}, "term": {"en": "Bubble wrap", "es": "Plástico de burbujas", "pt": "Plástico-bolha"}}, {"def": {"en": "A list of what is in each box, useful to check nothing was lost in the move.", "es": "Una lista de lo que hay en cada caja, útil para comprobar que nada se perdió en la mudanza.", "pt": "Uma lista do que há em cada caixa, útil para conferir se nada se perdeu na mudança."}, "term": {"en": "Inventory", "es": "Inventario", "pt": "Inventário"}}], "unit": {"en": "boxes", "es": "cajas", "pt": "caixas"}}, "str": {"en": {"facts": "Home facts", "search": "Search facts…", "quiz": "Quiz", "score": "Score", "check": "Check answers", "tool": "Theme tool", "notes": "My notes", "fav": "Favorite", "save": "Saved locally in your browser.", "correct": "Correct!", "wrong": "Not quite.", "home": "Catalog hub", "total": "Total", "selected": "Selected", "glossary": "Key terms", "servings": "Servings / guests", "scaled": "Scaled amounts", "width": "Room width (m)", "length": "Room length (m)", "area": "Room area (m²):", "piece": "Piece", "share": "of the room", "lux": "Target light (lux)", "lumens": "Lumens needed (approx.):", "wake": "Wake-up time", "bedtimes": "Suggested bedtimes (90-min cycles + ~14 min to fall asleep):", "cycles": "cycles", "add": "Add", "item": "Item", "qty": "Qty", "price": "Price each", "records": "My records", "remove": "Remove", "grandTotal": "Estimated total:", "reference": "Reference list", "volume": "Home volume to pack (m³)", "boxVol": "Box volume (m³)", "boxes": "Boxes needed (approx.):", "goal": "Savings goal (BRL)", "months": "Months", "monthly": "Save per month:", "pagesLeft": "Pages left", "pagesDay": "Pages per day", "days": "Days to finish:", "finish": "Finish date (approx.):", "plan": "My plan", "generate": "Generate", "checklist": "Checklist", "logTitle": "Title", "logDetail": "Detail"}, "pt": {"facts": "Fatos da casa", "search": "Buscar fatos…", "quiz": "Quiz", "score": "Pontos", "check": "Conferir respostas", "tool": "Ferramenta do tema", "notes": "Minhas notas", "fav": "Favorito", "save": "Salvo localmente no seu navegador.", "correct": "Correto!", "wrong": "Não foi dessa vez.", "home": "Hub catálogo", "total": "Total", "selected": "Selecionado", "glossary": "Termos-chave", "servings": "Porções / convidados", "scaled": "Quantidades ajustadas", "width": "Largura do cômodo (m)", "length": "Comprimento do cômodo (m)", "area": "Área do cômodo (m²):", "piece": "Móvel", "share": "do cômodo", "lux": "Luz desejada (lux)", "lumens": "Lúmens necessários (aprox.):", "wake": "Hora de acordar", "bedtimes": "Horários sugeridos para dormir (ciclos de 90 min + ~14 min para adormecer):", "cycles": "ciclos", "add": "Adicionar", "item": "Item", "qty": "Qtd.", "price": "Preço unitário", "records": "Meus registros", "remove": "Remover", "grandTotal": "Total estimado:", "reference": "Lista de referência", "volume": "Volume a embalar (m³)", "boxVol": "Volume da caixa (m³)", "boxes": "Caixas necessárias (aprox.):", "goal": "Meta de economia (R$)", "months": "Meses", "monthly": "Guardar por mês:", "pagesLeft": "Páginas restantes", "pagesDay": "Páginas por dia", "days": "Dias para terminar:", "finish": "Data de término (aprox.):", "plan": "Meu plano", "generate": "Gerar", "checklist": "Checklist", "logTitle": "Título", "logDetail": "Detalhe"}, "es": {"facts": "Datos del hogar", "search": "Buscar datos…", "quiz": "Cuestionario", "score": "Puntos", "check": "Revisar respuestas", "tool": "Herramienta del tema", "notes": "Mis notas", "fav": "Favorito", "save": "Guardado localmente en tu navegador.", "correct": "¡Correcto!", "wrong": "No es esa.", "home": "Hub catálogo", "total": "Total", "selected": "Seleccionado", "glossary": "Términos clave", "servings": "Porciones / invitados", "scaled": "Cantidades ajustadas", "width": "Ancho de la habitación (m)", "length": "Largo de la habitación (m)", "area": "Área de la habitación (m²):", "piece": "Mueble", "share": "de la habitación", "lux": "Luz deseada (lux)", "lumens": "Lúmenes necesarios (aprox.):", "wake": "Hora de despertar", "bedtimes": "Horarios sugeridos para dormir (ciclos de 90 min + ~14 min para dormirse):", "cycles": "ciclos", "add": "Añadir", "item": "Artículo", "qty": "Cant.", "price": "Precio unitario", "records": "Mis registros", "remove": "Quitar", "grandTotal": "Total estimado:", "reference": "Lista de referencia", "volume": "Volumen a embalar (m³)", "boxVol": "Volumen de la caja (m³)", "boxes": "Cajas necesarias (aprox.):", "goal": "Meta de ahorro (BRL)", "months": "Meses", "monthly": "Ahorrar por mes:", "pagesLeft": "Páginas restantes", "pagesDay": "Páginas por día", "days": "Días para terminar:", "finish": "Fecha de fin (aprox.):", "plan": "Mi plan", "generate": "Generar", "checklist": "Lista", "logTitle": "Título", "logDetail": "Detalle"}}, "toolTitle": {"en": "Moving box calculator", "pt": "Calculadora de caixas de mudança", "es": "Calculadora de cajas de mudanza"}, "roleNames": {"en": "Host", "pt": "Anfitrião", "es": "Anfitrión"}};
+const NS='ara2965:';
+let lang=localStorage.getItem(NS+'lang')||'en';
+const $=id=>document.getElementById(id);
+const S=()=>D.str[lang], C=()=>D.content;
+const escH=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const num=v=>Number(v).toLocaleString(undefined,{maximumFractionDigits:2});
+function glossary(){return `<h3>${S().glossary}</h3>`+C().terms.map(t=>`<div class="card"><strong>${escH(t.term[lang])}</strong> — ${escH(t.def[lang])}</div>`).join('')}
+function reference(){return `<h3>${S().reference}</h3>`+C().items.map(i=>`<div class="card"><strong>${escH(i.name[lang])}</strong> · ${num(i.amount)} ${escH(C().unit[lang])}<br><small>${escH(i.detail[lang])}</small></div>`).join('')}
+function tool(){
+ const el=$('tool'), k=D.kind;
+ if(k==='scale'){
+  const base=C().base||1;
+  el.innerHTML=`<label>${S().servings} <input id="n" type="number" value="${base}" min="1"></label><h3>${S().scaled}</h3><div id="out"></div>`+glossary();
+  const upd=()=>{const f=Math.max(1,+$('n').value||base)/base;
+   $('out').innerHTML=C().items.map(i=>`<div class="card"><strong>${escH(i.name[lang])}</strong>: ${num(i.amount*f)} ${escH(C().unit[lang])}<br><small>${escH(i.detail[lang])}</small></div>`).join('')};
+  $('n').oninput=upd;upd();
+ }
+ else if(k==='checklist'){
+  const done=JSON.parse(localStorage.getItem(NS+'plan')||'[]');
+  el.innerHTML=`<h3>${S().checklist}</h3>`+C().items.map((i,x)=>`<label><input type="checkbox" class="ck" value="${x}" ${done.includes(x)?'checked':''}> <strong>${escH(i.name[lang])}</strong> · ${num(i.amount)} ${escH(C().unit[lang])}<br><small>${escH(i.detail[lang])}</small></label>`).join('')+
+  `<div class="bar"><div id="bar" style="width:0%"></div></div><p id="tot"></p><button id="gen">${S().generate}</button><div class="card" id="out"></div>`+glossary();
+  const upd=()=>{const sel=[...el.querySelectorAll('.ck:checked')];const tot=sel.reduce((a,y)=>a+C().items[y.value].amount,0);
+   $('bar').style.width=(sel.length/C().items.length*100)+'%';
+   $('tot').textContent=S().selected+': '+sel.length+'/'+C().items.length+' · '+S().total+': '+num(tot)+' '+C().unit[lang];
+   localStorage.setItem(NS+'plan',JSON.stringify(sel.map(y=>+y.value)))};
+  el.querySelectorAll('.ck').forEach(x=>x.onchange=upd);upd();
+  $('gen').onclick=()=>{const sel=[...el.querySelectorAll('.ck:checked')].map(y=>C().items[y.value].name[lang]);
+   $('out').textContent=S().plan+': '+(sel.join(' → ')||'—')};
+ }
+ else if(k==='area'){
+  el.innerHTML=`<label>${S().width} <input id="w" type="number" value="4" min="0.5" step="0.1"></label>
+  <label>${S().length} <input id="l" type="number" value="5" min="0.5" step="0.1"></label>
+  <label>${S().piece} <select id="sel">${C().items.map((i,x)=>`<option value="${x}">${escH(i.name[lang])} (${num(i.amount)} m²)</option>`).join('')}</select></label>
+  <div class="card" id="info"></div><p id="out"></p><div class="bar"><div id="bar" style="width:0%"></div></div>`+reference()+glossary();
+  const upd=()=>{const area=Math.max(0.1,+$('w').value)*Math.max(0.1,+$('l').value);const i=C().items[$('sel').value];
+   const pct=Math.min(100,i.amount/area*100);$('bar').style.width=pct+'%';
+   $('info').innerHTML=`<strong>${escH(i.name[lang])}</strong><br><small>${escH(i.detail[lang])}</small>`;
+   $('out').textContent=S().area+' '+num(area)+' · '+i.name[lang]+' = '+num(pct)+'% '+S().share};
+  ['w','l','sel'].forEach(id=>$(id).oninput=upd);upd();
+ }
+ else if(k==='lumens'){
+  el.innerHTML=`<label>${S().width} <input id="w" type="number" value="4" min="0.5" step="0.1"></label>
+  <label>${S().length} <input id="l" type="number" value="5" min="0.5" step="0.1"></label>
+  <label>${S().piece} <select id="sel">${C().items.map((i,x)=>`<option value="${x}">${escH(i.name[lang])} (${num(i.amount)} lux)</option>`).join('')}</select></label>
+  <label>${S().lux} <input id="lux" type="number" value="300" min="10" step="10"></label><p id="out"></p>`+reference()+glossary();
+  $('sel').onchange=()=>{$('lux').value=C().items[$('sel').value].amount;upd()};
+  const upd=()=>{const area=Math.max(0.1,+$('w').value)*Math.max(0.1,+$('l').value);
+   $('out').textContent=S().area+' '+num(area)+' · '+S().lumens+' '+num(Math.round(area*Math.max(10,+$('lux').value)))};
+  ['w','l','lux'].forEach(id=>$(id).oninput=upd);upd();
+ }
+ else if(k==='sleep'){
+  el.innerHTML=`<label>${S().wake} <input id="wake" type="time" value="07:00"></label><p id="out"></p>`+reference()+glossary();
+  const upd=()=>{const [h,m]=($('wake').value||'07:00').split(':').map(Number);const wake=h*60+m;
+   const opts=[6,5,4].map(c=>{let t=(wake-c*90-14)%1440;if(t<0)t+=1440;
+    return String(Math.floor(t/60)).padStart(2,'0')+':'+String(t%60).padStart(2,'0')+' ('+c+' '+S().cycles+')'});
+   $('out').textContent=S().bedtimes+' '+opts.join(' · ')};
+  $('wake').oninput=upd;upd();
+ }
+ else if(k==='shopping'){
+  el.innerHTML=`<label>${S().item} <input id="t1"></label><label>${S().qty} <input id="t2" type="number" value="1" min="1"></label>
+  <label>${S().price} <input id="t3" type="number" value="0" min="0" step="0.01"></label><button id="add">${S().add}</button>
+  <h3>${S().records}</h3><ul id="list"></ul><p id="tot"></p>`+reference()+glossary();
+  const draw=()=>{const a=JSON.parse(localStorage.getItem(NS+'shop')||'[]');
+   $('list').innerHTML=a.map((r,x)=>`<li><strong>${escH(r.t)}</strong> × ${r.q} — ${num(r.q*r.p)} <button data-rm="${x}" class="ghost">${S().remove}</button></li>`).join('');
+   $('tot').textContent=S().grandTotal+' '+num(a.reduce((s,r)=>s+r.q*r.p,0));
+   $('list').querySelectorAll('[data-rm]').forEach(b=>b.onclick=()=>{a.splice(+b.dataset.rm,1);localStorage.setItem(NS+'shop',JSON.stringify(a));draw()})};
+  $('add').onclick=()=>{if(!$('t1').value.trim())return;const a=JSON.parse(localStorage.getItem(NS+'shop')||'[]');
+   a.push({t:$('t1').value,q:Math.max(1,+$('t2').value||1),p:Math.max(0,+$('t3').value||0)});
+   localStorage.setItem(NS+'shop',JSON.stringify(a));$('t1').value='';draw()};
+  draw();
+ }
+ else if(k==='log'){
+  el.innerHTML=`<label>${S().logTitle} <input id="t1"></label><label>${S().logDetail} <input id="t2"></label>
+  <button id="add">${S().add}</button><h3>${S().records}</h3><ul id="list"></ul>`+reference()+glossary();
+  const draw=()=>{const a=JSON.parse(localStorage.getItem(NS+'log')||'[]');
+   $('list').innerHTML=a.map((r,x)=>`<li><strong>${escH(r.t)}</strong> — ${escH(r.d)} <button data-rm="${x}" class="ghost">${S().remove}</button></li>`).join('');
+   $('list').querySelectorAll('[data-rm]').forEach(b=>b.onclick=()=>{a.splice(+b.dataset.rm,1);localStorage.setItem(NS+'log',JSON.stringify(a));draw()})};
+  $('add').onclick=()=>{if(!$('t1').value.trim())return;const a=JSON.parse(localStorage.getItem(NS+'log')||'[]');
+   a.push({t:$('t1').value,d:$('t2').value});localStorage.setItem(NS+'log',JSON.stringify(a));$('t1').value=$('t2').value='';draw()};
+  draw();
+ }
+ else if(k==='boxes'){
+  el.innerHTML=`<label>${S().volume} <input id="vol" type="number" value="6" min="0.1" step="0.1"></label>
+  <label>${S().boxVol} <input id="bv" type="number" value="0.06" min="0.01" step="0.01"></label><p id="out"></p>`+reference()+glossary();
+  const upd=()=>{$('out').textContent=S().boxes+' '+Math.ceil(Math.max(0.1,+$('vol').value)/Math.max(0.01,+$('bv').value))};
+  $('vol').oninput=upd;$('bv').oninput=upd;upd();
+ }
+ else if(k==='savings'){
+  el.innerHTML=`<label>${S().goal} <input id="goal" type="number" value="3000" min="1"></label>
+  <label>${S().months} <input id="mo" type="number" value="12" min="1"></label><p id="out"></p>`+reference()+glossary();
+  const upd=()=>{$('out').textContent=S().monthly+' '+num(Math.max(1,+$('goal').value)/Math.max(1,+$('mo').value))};
+  $('goal').oninput=upd;$('mo').oninput=upd;upd();
+ }
+ else if(k==='reading'){
+  el.innerHTML=`<label>${S().pagesLeft} <input id="pl" type="number" value="240" min="1"></label>
+  <label>${S().pagesDay} <input id="pd" type="number" value="20" min="1"></label><p id="out"></p>`+reference()+glossary();
+  const upd=()=>{const days=Math.ceil(Math.max(1,+$('pl').value)/Math.max(1,+$('pd').value));
+   const d=new Date(Date.now()+days*86400000);
+   $('out').textContent=S().days+' '+days+' · '+S().finish+' '+d.toLocaleDateString()};
+  $('pl').oninput=upd;$('pd').oninput=upd;upd();
+ }
+}
+function render(){
+ document.documentElement.lang=lang==='pt'?'pt-BR':lang;$('lang').value=lang;
+ $('h1').textContent=`ARA ${D.num} · ${D.roleNames[lang]} · ${C().name[lang]}`;$('tag').textContent=C().tagline[lang];
+ $('toolH').textContent=S().tool+': '+D.toolTitle[lang];$('factsH').textContent=S().facts;$('q').placeholder=S().search;
+ $('quizH').textContent=S().quiz;$('check').textContent=S().check;$('notesH').textContent=S().notes;$('saveNote').textContent=S().save;$('home').textContent=S().home;
+ const favs=JSON.parse(localStorage.getItem(NS+'favs')||'[]');
+ const drawFacts=()=>{const q=$('q').value.toLowerCase();$('facts').innerHTML=C().facts.map((f,i)=>({f,i})).filter(x=>x.f[lang].toLowerCase().includes(q)).map(x=>`<div class="card">${escH(x.f[lang])} <button data-fav="${x.i}">${favs.includes(x.i)?'★':'☆'} ${S().fav}</button></div>`).join('');
+  $('facts').querySelectorAll('[data-fav]').forEach(b=>b.onclick=()=>{const i=+b.dataset.fav;const a=JSON.parse(localStorage.getItem(NS+'favs')||'[]');const j=a.indexOf(i);j<0?a.push(i):a.splice(j,1);localStorage.setItem(NS+'favs',JSON.stringify(a));render()})};
+ $('q').oninput=drawFacts;drawFacts();
+ $('quiz').innerHTML=C().quiz.map((qq,i)=>`<div class="card"><p>${escH(qq.q[lang])}</p>${qq.options.map((o,j)=>`<label><input type="radio" name="q${i}" value="${j}"> ${escH(o[lang])}</label>`).join('')}</div>`).join('');
+ $('score').textContent=S().score+': '+(localStorage.getItem(NS+'score')||'0');
+ tool();
+}
+$('check').onclick=()=>{let sc=0;const fb=C().quiz.map((qq,i)=>{const sel=document.querySelector(`input[name=q${i}]:checked`);const ok=sel&&+sel.value===qq.answer;if(ok)sc++;return (i+1)+'. '+(ok?S().correct:S().wrong)});localStorage.setItem(NS+'score',sc);$('score').textContent=S().score+': '+sc+'/3';$('feedback').innerHTML=fb.join('<br>')};
+$('lang').onchange=e=>{lang=e.target.value;localStorage.setItem(NS+'lang',lang);render()};
+$('notes').value=localStorage.getItem(NS+'notes')||'';$('notes').oninput=e=>localStorage.setItem(NS+'notes',e.target.value);
+render();
+</script></body></html>
