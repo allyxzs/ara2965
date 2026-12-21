@@ -1,0 +1,18 @@
+# Dependencies
+node_modules/
+
+# Local data & exports
+*.local
+.env
+.env.*
+!.env.example
+
+# Logs & caches
+*.log
+.cache/
+
+# Editors & OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
